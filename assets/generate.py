@@ -160,7 +160,7 @@ def tile(x, y, w, h, t, delay, tag, tag_color, title, desc, tech):
 
 
 def year(t):
-    c = [f'<text x="20" y="48" font-family="{SANS}" font-size="30" font-weight="800" fill="{t["fg"]}">2026 <tspan fill="{t["a1"]}">in review</tspan></text>',
+    c = [f'<text x="20" y="48" font-family="{SANS}" font-size="30" font-weight="800" fill="{t["a1"]}">2026 <tspan fill="{t["a2"]}">in review</tspan></text>',
          f'<text x="1180" y="48" text-anchor="end" font-family="{MONO}" font-size="13" fill="{t["muted"]}">git log --since=2026-01-01</text>']
     c.append(card(20, 80, 460, 535, t, 0.1,
         label(48, 118, "AT EDUZZ", t, t["a3"]) +
