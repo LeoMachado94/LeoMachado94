@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Leonardo Machado: Full Stack Engineer. AI applications, Laravel, TypeScript, React, Go" src="assets/header-light.svg" width="100%">
+  <img alt="Leonardo Machado: Senior Full Stack Engineer. AI applications, Laravel, TypeScript, React, Go" src="assets/header-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -22,21 +22,39 @@
 <summary><b>📜 The long version</b></summary>
 <br>
 
-Full Stack Engineer with 10+ years building production web products, now working on AI-powered features.
+**Senior Full Stack Engineer** with 10+ years of production code (shipping since 2015), now focused on AI integrations and agents. Based in Santa Maria, Brazil (UTC−3), remote-ready. Law degree, so business rules, contracts and LGPD don't scare me.
 
-- 🤖 Built the AlpaClass side of the **AI Tutor** integration at Eduzz: course content management and sync to the tutor partner (lessons in text & video, per-school release, change-aware resends), the learner chat experience and producer dashboards for tutor conversations and unanswered questions.
+**Stack:** Laravel · PHP 8 · TypeScript · Node.js · NestJS · React · Expo · Vue · PostgreSQL · Redis · AWS · Docker · Kubernetes · Go
+
+**AI tooling:** Claude Code · AI agents · MCP · RAG
+
+### 2026 at Eduzz (AlpaClass)
+
+900+ commits on AlpaClass core, learner API and front. About 2k commits a year, mostly in private production repos.
+
+- 🤖 **AI Tutor content hub:** built the AlpaClass side of the AI Tutor integration: course content management and sync to the tutor partner (lessons in text & video, per-school release, change-aware resends), the learner chat experience and producer dashboards for tutor conversations and unanswered questions.
+- 🧩 **Versioned quizzes & new pricing:** quiz versions pinned per attempt, new plans and resource access driven by pricing.
+- 🔌 **Platform integrations:** MyEduzz producer API, SafeVideo subscription sync, Nutror TypeScript monorepo migration.
 - 🧱 Rebuilt the learner area in **NestJS + React** and migrating the producer area to a **TypeScript monorepo** (Turbo, pnpm, tRPC).
-- 🏦 Since 2020, building a payroll-loan management system (Laravel + Vue) with SERPRO/Datavalid and SMS integrations.
-- 🛠️ Side project: [s3lab](https://github.com/LeoMachado94/s3lab), a tiny S3-compatible server for dev & CI written in Go.
 
-**2026 side builds** (private unless linked)
+Stack: Laravel, NestJS, React, Turbo, tRPC, AWS.
+
+### Freelance
+
+- 🏦 Since 2020, building a payroll-loan management platform (Laravel + Vue): SERPRO/Datavalid, multi-provider SMS and payroll file imports.
+
+### 2026 side builds (private unless linked)
 
 | Project | What it does | Stack |
 |---|---|---|
-| [s3lab](https://github.com/LeoMachado94/s3lab) | S3-compatible server for dev & CI with request log, fault injection and one-call reset | Go, Docker |
-| xTrace | Desktop debug viewer, wire-compatible with Spatie Ray | Tauri 2, Rust, Svelte 5 |
-| Deployer | VPS provisioning and zero-downtime deploys with live output and rollback | Laravel, Reverb, SSH |
-| Look & Audit | Audit trail captured by Postgres triggers, plus error tracking | Laravel, PostgreSQL |
+| [s3lab](https://github.com/LeoMachado94/s3lab) | Open source S3-compatible server for dev & CI. Drop-in for MinIO in Docker Compose and CI, with request log, fault injection, in-memory mode and one-call reset. 17 MB image. | Go, Docker |
+| xTrace | Desktop debug viewer, wire-compatible with Spatie Ray: dumps, queries, exceptions, mails and jobs in real time over local HTTP. | Tauri 2, Rust, Svelte 5 |
+| Deployer | Provision Ubuntu VPSs and deploy from Git with zero downtime, live output, one-click rollback and monitoring in one panel. | Laravel, Reverb, SSH |
+| Look & Audit | Immutable audit trail captured below the ORM by Postgres triggers, plus error tracking with fingerprints and regression detection. | Laravel, PostgreSQL |
+
+### Workflow
+
+AI-native: Claude Code, agents and MCP in day-to-day development.
 
 </details>
 

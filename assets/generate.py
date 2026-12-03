@@ -18,7 +18,7 @@ THEMES = {
 def header(t):
     lines = [
         ("~ ❯", "whoami", t["fg"], 0.3, 0.7),
-        ("", "Leonardo Machado — Full Stack Engineer", t["a2"], 1.2, 0.0),
+        ("", "Leonardo Machado — Senior Full Stack Engineer", t["a2"], 1.2, 0.0),
         ("~ ❯", "cat focus.txt", t["fg"], 1.8, 0.7),
         ("", "AI applications · Laravel · TypeScript · React · Go", t["a1"], 2.7, 0.0),
         ("~ ❯", "", t["fg"], 3.3, 0.0),
