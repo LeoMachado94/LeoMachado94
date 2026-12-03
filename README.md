@@ -14,7 +14,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/leonardo-machado-50975349/"><img src="https://img.shields.io/badge/LinkedIn-Leonardo_Machado-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/leomachado94/"><img src="https://img.shields.io/badge/LinkedIn-Leonardo_Machado-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://github.com/LeoMachado94/s3lab"><img src="https://img.shields.io/badge/s3lab-S3_server_for_dev_%26_CI-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="s3lab"></a>
 </p>
 
