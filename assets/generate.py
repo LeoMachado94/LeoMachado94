@@ -145,3 +145,59 @@ for name, t in THEMES.items():
     (out / "assets" / f"header-{name}.svg").write_text(header(t))
     (out / "assets" / f"bento-{name}.svg").write_text(bento(t))
 print("ok")
+
+
+def lines(x, y, rows, t, size=15, gap=21, color=None):
+    return "".join(f'<text x="{x}" y="{y + i * gap}" font-family="{SANS}" font-size="{size}" fill="{color or t["muted"]}">{r}</text>' for i, r in enumerate(rows))
+
+
+def tile(x, y, w, h, t, delay, tag, tag_color, title, desc, tech):
+    return card(x, y, w, h, t, delay,
+        label(x + 24, y + 34, tag, t, tag_color) +
+        f'<text x="{x + 24}" y="{y + 66}" font-family="{SANS}" font-size="21" font-weight="700" fill="{t["fg"]}">{title}</text>' +
+        lines(x + 24, y + 94, desc, t, 14, 19) +
+        f'<text x="{x + 24}" y="{y + h - 20}" font-family="{MONO}" font-size="12" fill="{t["a2"]}">{tech}</text>')
+
+
+def year(t):
+    c = [f'<text x="20" y="48" font-family="{SANS}" font-size="30" font-weight="800" fill="{t["fg"]}">2026 <tspan fill="{t["a1"]}">in review</tspan></text>',
+         f'<text x="1180" y="48" text-anchor="end" font-family="{MONO}" font-size="13" fill="{t["muted"]}">git log --since=2026-01-01</text>']
+    c.append(card(20, 80, 460, 535, t, 0.1,
+        label(48, 118, "AT EDUZZ", t, t["a3"]) +
+        f'<text x="48" y="188" font-family="{SANS}" font-size="64" font-weight="800" fill="{t["fg"]}">900+</text>'
+        f'<text x="48" y="216" font-family="{SANS}" font-size="15" fill="{t["muted"]}">commits on AlpaClass core, learner API and front</text>'
+        f'<line x1="48" y1="242" x2="452" y2="242" stroke="{t["border"]}"/>' +
+        f'<text x="48" y="276" font-family="{SANS}" font-size="17" font-weight="700" fill="{t["fg"]}">AI Tutor content hub</text>' +
+        lines(48, 298, ["Lesson sync to the tutor partner, per-school", "release, learner chat and producer dashboards"], t, 14, 19) +
+        f'<text x="48" y="358" font-family="{SANS}" font-size="17" font-weight="700" fill="{t["fg"]}">Versioned quizzes &amp; new pricing</text>' +
+        lines(48, 380, ["Quiz versions pinned per attempt, new plans", "and resource access driven by pricing"], t, 14, 19) +
+        f'<text x="48" y="440" font-family="{SANS}" font-size="17" font-weight="700" fill="{t["fg"]}">Platform integrations</text>' +
+        lines(48, 462, ["MyEduzz producer API, SafeVideo subscription", "sync, Nutror TypeScript monorepo migration"], t, 14, 19) +
+        f'<text x="48" y="590" font-family="{MONO}" font-size="12" fill="{t["a2"]}">Laravel · NestJS · React · Turbo · tRPC · AWS</text>'))
+    tiles = [
+        ("OPEN SOURCE", t["a1"], "s3lab", ["S3-compatible server for dev &amp; CI.", "Drop-in for MinIO in compose and CI,", "with request log, fault injection,", "in-memory mode and one-call reset."], "Go · Docker · 17 MB"),
+        ("DEV TOOLING", t["a2"], "xTrace", ["Desktop debug viewer, wire-compatible", "with Spatie Ray: dumps, queries,", "exceptions, mails and jobs in real", "time over local HTTP."], "Tauri 2 · Rust · Svelte 5"),
+        ("DEVOPS", t["a3"], "Deployer", ["Provision Ubuntu VPSs and deploy", "from Git with zero downtime, live", "output, one-click rollback and", "monitoring in one panel."], "Laravel · Reverb · SSH"),
+        ("OBSERVABILITY", t["a1"], "Look &amp; Audit", ["Immutable audit trail captured below", "the ORM by Postgres triggers, plus", "error tracking with fingerprints", "and regression detection."], "Laravel · PostgreSQL"),
+    ]
+    for i, (tag, col, title, desc, tech) in enumerate(tiles):
+        x = 500 + (i % 2) * 350
+        y = 80 + (i // 2) * 277
+        c.append(tile(x, y, 330, 257, t, 0.25 + i * 0.12, tag, col, title, desc, tech))
+    c.append(card(20, 635, 1160, 95, t, 1.0,
+        label(48, 672, "FREELANCE", t, t["a3"]) +
+        f'<text x="48" y="702" font-family="{SANS}" font-size="16" fill="{t["fg"]}">Payroll-loan platform: SERPRO/Datavalid, multi-provider SMS, payroll file imports</text>' +
+        label(820, 672, "WORKFLOW", t, t["a1"]) +
+        f'<text x="820" y="702" font-family="{SANS}" font-size="16" fill="{t["fg"]}">AI-native: Claude Code, agents, MCP</text>'))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+<style>
+@keyframes rise {{ from {{ opacity: 0; transform: translateY(14px); }} to {{ opacity: 1; transform: none; }} }}
+.card {{ animation: rise .6s ease-out both; }}
+</style>
+{"".join(c)}
+</svg>
+'''
+
+
+for name, t in THEMES.items():
+    (out / "assets" / f"year-{name}.svg").write_text(year(t))
